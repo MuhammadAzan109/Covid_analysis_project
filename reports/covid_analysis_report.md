@@ -1,88 +1,139 @@
-# COVID-19 Data Exploration: Analysis Report
+# COVID-19 Data Exploration and Analysis Using SQL
 
-**Author:** <YOUR NAME>  
-**Tools:** Microsoft SQL Server, SSMS  
-**Code:** [`sql/covid_analysis.sql`](../sql/covid_analysis.sql)
+## Project Overview
 
-> This report is a ready-made structure. Run each query, then replace every `TODO` with your own results and add a screenshot to `visuals/query_results/`.
+This project explores global COVID-19 data using Microsoft SQL Server to analyse infection rates, death counts, population impact, and vaccination progress across countries and continents.
 
-## 1. Objective
+The analysis uses two datasets, `CovidDeaths` and `CovidVaccinations`, to investigate the relationship between reported cases, deaths, population, and vaccination trends. SQL queries are used to extract meaningful insights through data aggregation, joins, window functions, Common Table Expressions (CTEs), temporary tables, and views.
 
-Use SQL to explore global COVID-19 cases, deaths and vaccinations, and to prepare data for a dashboard.
+## Project Objectives
 
-Questions the analysis answers:
+- Analyse COVID-19 cases and death trends across countries.
+- Calculate death percentages in relation to reported cases.
+- Examine infection rates relative to total population.
+- Identify countries with the highest infection rates.
+- Compare COVID-19 death counts across countries and continents.
+- Calculate global totals for reported cases and deaths.
+- Analyse vaccination progress over time.
+- Calculate cumulative vaccination figures using SQL window functions.
+- Prepare vaccination data for further visualisation.
 
-1. How likely was death among confirmed cases in Pakistan over time?
-2. What share of each country's population was infected?
-3. Which countries had the highest infection rates and the highest death counts?
-4. What were the global totals?
-5. How did vaccination progress relative to population?
+## Tools & Technologies
 
-## 2. Data
+- **Microsoft SQL Server** – Database management and querying
+- **SQL (T-SQL)** – Data exploration and analysis
+- **SSMS** – SQL Server Management Studio
+- **Window Functions** – Cumulative vaccination calculations
+- **CTEs** – Structured analytical queries
+- **Temporary Tables** – Intermediate data storage
+- **SQL Views** – Preparing data for visualisation
 
-Two tables, `CovidDeaths` and `CovidVaccinations`, joined on `location` and `date`. See [`docs/data_dictionary.md`](../docs/data_dictionary.md) and [`data/README.md`](../data/README.md).
+## Dataset Description
 
-- Source: TODO
-- Date range covered: TODO
-- Number of rows in each table: TODO
+The project uses two datasets:
 
-## 3. Methodology
+### 1. CovidDeaths
+Contains information related to:
+- Continent and country
+- Date
+- Total cases
+- New cases
+- Total deaths
+- Population
 
-Summarised in [`docs/methodology.md`](../docs/methodology.md): ratios per location and date, `MAX` and `SUM` aggregates, a join between the two tables, and a rolling window total reused through a CTE, a temp table and a view.
+### 2. CovidVaccinations
+Contains information related to:
+- Country and date
+- New vaccinations
+- Vaccination progress over time
 
-## 4. Findings
+The datasets are stored in the `Portfolio_Project` database.
 
-### 4.1 Death percentage in Pakistan
+## Analysis Performed
 
-- Query: *Total cases vs total deaths*
-- Result: TODO (for example the latest death percentage and how it changed over time)
-- Screenshot: `visuals/query_results/death_percentage_pakistan.png`
+### 1. COVID-19 Cases and Deaths
+- Retrieved daily case and death statistics.
+- Examined COVID-19 trends across different countries.
+- Calculated death percentages relative to reported cases.
+- Focused on Pakistan to examine its reported case and death trends.
 
-### 4.2 Share of population infected
+### 2. Infection Rate Analysis
+- Compared total reported cases with population.
+- Calculated the percentage of the population reported as infected.
+- Identified countries with the highest infection rates relative to population.
 
-- Query: *Total cases vs population*
-- Result: TODO
-- Screenshot: TODO
+### 3. Death Count Analysis
+- Identified countries with the highest recorded death counts.
+- Compared death counts across countries and continents.
+- Used aggregate functions and data type conversion for death-count calculations.
 
-### 4.3 Highest infection rates
+### 4. Global COVID-19 Statistics
+- Calculated total reported cases globally.
+- Aggregated reported deaths.
+- Calculated the global death percentage using aggregate SQL functions.
 
-- Query: *Countries with highest infection rate compared to population*
-- Top 5 countries: TODO
-- Screenshot: TODO
+### 5. Vaccination Progress Analysis
+- Joined the COVID-19 deaths and vaccination datasets.
+- Analysed new vaccinations over time.
+- Used the `SUM()` window function to calculate rolling cumulative vaccinations for each country.
+- Explored vaccination progress relative to population.
 
-### 4.4 Highest death counts
+### 6. Advanced SQL Techniques
+The project demonstrates the practical application of:
 
-- Query: *Countries with highest death count*
-- Top 5 countries: TODO
-- Screenshot: TODO
+- INNER JOIN
+- GROUP BY and ORDER BY
+- Aggregate Functions: SUM(), MAX()
+- Window Functions: SUM() OVER()
+- Common Table Expressions (CTEs)
+- Temporary Tables
+- SQL Views
+- CAST() and CONVERT()
+- Filtering and conditional queries
 
-### 4.5 Global numbers
+## Project Structure
 
-- Total cases: TODO
-- Total deaths: TODO
-- Overall death percentage: TODO
-
-### 4.6 Vaccination progress
-
-- Queries: rolling vaccinations, CTE, temp table, view
-- Result: TODO (for example the percentage vaccinated for a few countries on the latest date)
-- Screenshot: TODO
-
-## 5. Dashboard
-
-Add your Tableau or Power BI screenshot here once it is built from the `PercentPopulationVaccinated` view and the other queries:
-
-```markdown
-![Dashboard](../visuals/dashboard_screenshots/dashboard.png)
+```text
+COVID-19-SQL-Analysis/
+│
+├── README.md
+│
+├── sql/
+│   └── covid_analysis.sql
+│
+└── data/
+    └── README.md
 ```
 
-## 6. Limitations
+## How to Run the Project
 
-- Counts depend on each country's testing and reporting practices.
-- Death percentage uses confirmed cases only.
-- Rolling vaccination totals count doses, so percentages can exceed 100% where people received several doses.
-- Some queries group by `location`, which can include aggregate rows unless `continent is not null` is applied.
+1. Install Microsoft SQL Server and SQL Server Management Studio (SSMS).
+2. Create or restore a database named `Portfolio_Project`.
+3. Import the COVID-19 deaths and vaccination datasets.
+4. Ensure the tables are named:
+   - `CovidDeaths`
+   - `CovidVaccinations`
+5. Open `covid_analysis.sql` in SQL Server Management Studio.
+6. Execute the queries to explore the data and reproduce the analysis.
 
-## 7. Conclusion
+## Skills Demonstrated
 
-TODO: two or three sentences summarising what you learned and what you would do next (for example, building the dashboard or adding more countries to compare).
+- SQL Data Analysis
+- Exploratory Data Analysis (EDA)
+- Data Aggregation and Transformation
+- Relational Database Joins
+- Window Functions
+- Common Table Expressions
+- Temporary Tables and Views
+- Population and Percentage Analysis
+- Analytical Problem-Solving
+
+## Conclusion
+
+This project demonstrates how SQL can be used to explore large-scale public health datasets and investigate COVID-19 trends across countries and continents. Through structured queries and advanced SQL techniques, the analysis examines infection rates, death statistics, and vaccination progress, providing a foundation for data-driven exploration of the pandemic.
+
+---
+
+**Author:** Muhammad Azan  
+**Field:** Data Science and Data Analytics  
+**GitHub:** [MuhammadAzan109](https://github.com/MuhammadAzan109)
