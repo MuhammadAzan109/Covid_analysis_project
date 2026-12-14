@@ -1,0 +1,32 @@
+# Raw / large data files (keep them out of Git; see data/README.md)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+*.csv
+*.xlsx
+*.xls
+*.bak
+*.mdf
+*.ldf
+
+# SQL Server / SSMS artifacts
+*.suo
+*.user
+*.ssmssln
+.vs/
+*.log
+
+# Python / notebooks (if you add helper scripts)
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
